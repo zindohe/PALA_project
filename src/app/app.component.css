@@ -1,0 +1,132 @@
+.container {
+  display: flex;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+.sidebar {
+  flex: 0 0 300px; /* Taille fixe pour la colonne documents */
+  padding: 15px;
+  border-right: 1px solid #eee;
+}
+
+.main-content {
+  flex-grow: 1; /* Prend l'espace restant */
+  padding: 15px;
+}
+
+h2 {
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 5px;
+  margin-top: 0;
+}
+
+/* États */
+.state-message {
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 4px;
+  text-align: center;
+}
+.state-message.loading {
+  background-color: #e0f7fa;
+  color: #007bff;
+}
+.state-message.error {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+.state-message.empty {
+  background-color: #f5f5f5;
+  color: #777;
+}
+
+/* Documents */
+.document-list {
+  list-style: none;
+  padding: 0;
+}
+.document-list li {
+  padding: 8px 0;
+  border-bottom: 1px dashed #ccc;
+  cursor: pointer;
+}
+.refresh-button {
+  margin-top: 15px;
+  margin-left: 10px;
+  padding: 8px 15px;
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* Chat */
+.chat-interface {
+  display: flex;
+  margin-bottom: 20px;
+}
+textarea {
+  flex-grow: 1;
+  padding: 10px;
+  margin-right: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+.answer-box {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #b3e5fc;
+  background-color: #e1f5fe;
+  border-radius: 4px;
+}
+.answer-box h3 {
+    margin-top: 0;
+    color: #007bff;
+}
+
+/* Sources */
+.sources-section {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.toggle-button {
+    margin-bottom: 10px;
+    background-color: #28a745;
+}
+.sources-list {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px; /* Espace pour la barre de défilement */
+}
+.source-item {
+    padding: 8px 0;
+    border-bottom: 1px dotted #eee;
+    font-size: 0.9em;
+}
+.excerpt {
+    display: block;
+    margin-top: 3px;
+    font-style: italic;
+    color: #555;
+    white-space: pre-wrap; /* Respecte les sauts de ligne dans les extraits */
+}

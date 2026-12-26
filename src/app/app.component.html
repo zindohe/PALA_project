@@ -1,0 +1,68 @@
+<div class="container">
+  <!-- Colonne Gauche : Documents Indexés -->
+  <div class="sidebar">
+    <h2>📚 Documents Indexés</h2>
+
+    <!-- État de Chargement -->
+    <div *ngIf="documentsLoading" class="state-message loading">Chargement des documents...</div>
+    <!-- État d'Erreur -->
+    <div *ngIf="documentsError" class="state-message error">Erreur: {{ documentsError }}</div>
+    <!-- État Vide -->
+    <div *ngIf="!documentsLoading && !documentsError && documents.length === 0" class="state-message empty">Aucun document indexé pour le moment.</div>
+
+    <!-- Liste des Documents -->
+    <ul *ngIf="!documentsLoading && !documentsError && documents.length > 0" class="document-list">
+      <li *ngFor="let doc of documents">
+        {{ doc.filename }}
+      </li>
+    </ul>
+    <div class="button-group">
+      <button (click)="loadDocuments()" [disabled]="documentsLoading" class="refresh-button">Actualiser la liste</button>
+      <input type="file" (change)="handleFileUpload($event)" style="display: none;" #fileInput>
+      <button (click)="fileInput.click()" [disabled]="documentsLoading" class="refresh-button">Upload Document</button>
+    </div>
+  </div>
+
+  <!-- Colonne Droite : Assistant Q&R -->
+  <div class="main-content">
+    <h2>🤖 Assistant Q&R</h2>
+
+    <!-- Zone de Q&A -->
+    <div class="chat-interface">
+      <textarea
+        [(ngModel)]="questionInput"
+        placeholder="Posez votre question sur les documents indexés..."
+        rows="3"
+        [disabled]="chatLoading"
+      ></textarea>
+      <button (click)="askQuestion()" [disabled]="chatLoading || !questionInput.trim()">
+        {{ chatLoading ? 'En cours...' : 'Demander' }}
+      </button>
+    </div>
+
+    <!-- État de Chargement/Erreur du Chat -->
+    <div *ngIf="chatLoading" class="state-message loading">Génération de la réponse...</div>
+    <div *ngIf="chatError" class="state-message error">Erreur: {{ chatError }}</div>
+
+    <!-- Réponse -->
+    <div *ngIf="answer" class="answer-box">
+      <h3>Réponse:</h3>
+      <p>{{ answer }}</p>
+    </div>
+
+    <!-- Sources (Dépliables) -->
+    <div *ngIf="sources && sources.length > 0" class="sources-section">
+      <button (click)="isSourcesExpanded = !isSourcesExpanded" class="toggle-button">
+        {{ isSourcesExpanded ? 'Masquer' : 'Voir' }} les {{ sources.length }} sources
+      </button>
+      <div *ngIf="isSourcesExpanded" class="sources-list">
+        <div *ngFor="let source of sources" class="source-item">
+          <strong>{{ source.filename }}</strong> (Chunk {{ source.chunk_index }}):
+          <span class="excerpt">{{ source.excerpt }}</span>
+        </div>
+      </div>
+    </div>
+    <!-- État Vide du Chat -->
+    <div *ngIf="!answer && !chatLoading && !chatError" class="state-message empty">Entrez une question pour commencer.</div>
+  </div>
+</div>
